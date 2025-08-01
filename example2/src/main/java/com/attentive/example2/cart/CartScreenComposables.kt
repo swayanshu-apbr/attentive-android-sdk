@@ -1,7 +1,6 @@
 package com.attentive.example2.cart
 
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -79,7 +78,7 @@ fun CartScreen(navController: NavController) {
 fun CartScreenContent(
     navController: NavController,
     viewModel: CartScreenViewModel = ViewModelProvider(
-        LocalActivity.current as ComponentActivity
+        LocalContext.current as ComponentActivity
     )[CartScreenViewModel::class.java]
 ) {
     val cartItems by viewModel.exampleCartItems.collectAsState()

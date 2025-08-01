@@ -2,7 +2,6 @@ package com.attentive.example2.product
 
 import android.widget.Toast
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -23,7 +22,6 @@ import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -55,7 +53,7 @@ import timber.log.Timber
 fun ProductScreen(
     navHostController: NavHostController,
     viewModel: ProductViewModel = ViewModelProvider(
-        LocalActivity.current as ComponentActivity
+        LocalContext.current as ComponentActivity
     )[ProductViewModel::class.java]
 ) {
     ProductScreenContent(navHostController, viewModel)
@@ -145,7 +143,7 @@ fun ProductCard(
                         .show()
                 },
                 interactionSource = remember { MutableInteractionSource() },
-                indication = ripple()
+                indication = null
             ),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally

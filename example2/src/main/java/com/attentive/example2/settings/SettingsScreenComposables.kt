@@ -8,7 +8,6 @@ import android.os.Build
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.Toast
-import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -55,10 +54,10 @@ fun SettingsScreen(navHostController: NavHostController) {
 
 @Composable
 fun SettingsScreenContent(navHostController: NavHostController) {
-    val activity = LocalActivity.current
+    val context = LocalContext.current
 
     val frameLayout = remember {
-        FrameLayout(activity!!.baseContext).apply {
+        FrameLayout(context).apply {
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
@@ -68,7 +67,7 @@ fun SettingsScreenContent(navHostController: NavHostController) {
 
 
     val creative = remember {
-        Creative(AttentiveEventTracker.instance.config!!, frameLayout, activity)
+        Creative(AttentiveEventTracker.instance.config!!, frameLayout, context as Activity)
     }
 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -106,14 +105,14 @@ fun SettingsList(creative: Creative, navHostController: NavHostController) {
         }
     })
 
-    val activity = LocalActivity.current
+    val context = LocalContext.current
     pushSettings.add("Share push token" to {
         CoroutineScope(Dispatchers.Main).launch {
-            sharePushToken(activity!!)
+            sharePushToken(context as Activity)
         }
     })
 
-    val context = LocalContext.current
+    val context2 = LocalContext.current
     val deepLinkSettings = mutableListOf<Pair<String, () -> Unit>>()
     deepLinkSettings.add("Trigger Cart Deep Link Notification" to {
         triggerMockDeepLinkNotification(

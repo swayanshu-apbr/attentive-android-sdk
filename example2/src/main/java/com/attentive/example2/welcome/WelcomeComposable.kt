@@ -1,7 +1,6 @@
 package com.attentive.example2.welcome
 
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.paint
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Color.Companion.White
 import androidx.compose.ui.graphics.RectangleShape
@@ -72,6 +72,7 @@ fun WelcomeScreenContent(navController: NavHostController) {
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
+                    .padding(innerPadding)
                     .padding(horizontal = 16.dp, vertical = 64.dp),
                 horizontalAlignment = CenterHorizontally,
             ) {
@@ -151,7 +152,11 @@ fun CreateAccountButton() {
 @Composable
 fun WelcomeScreen(navController: NavHostController) {
     Scaffold(modifier = Modifier.fillMaxSize(), containerColor = White) { innerPadding ->
-        NavHost(navController = navController, startDestination = Routes.WelcomeScreenRoute.name) {
+        NavHost(
+            navController = navController, 
+            startDestination = Routes.WelcomeScreenRoute.name,
+            modifier = Modifier.padding(innerPadding)
+        ) {
             composable(Routes.WelcomeScreenRoute.name) {
                 WelcomeScreenContent(navController)
             }
@@ -228,7 +233,7 @@ fun Greeting() {
 fun SignUpForm(
     isVisible: Boolean,
     navHostController: NavHostController,
-    viewModel: SignUpSignInViewModel = ViewModelProvider(LocalActivity.current as ComponentActivity)[SignUpSignInViewModel::class.java]
+    viewModel: SignUpSignInViewModel = ViewModelProvider(LocalContext.current as ComponentActivity)[SignUpSignInViewModel::class.java]
 ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -275,7 +280,7 @@ fun SignUpForm(
 fun SignInForm(
     isVisible: Boolean,
     navHostController: NavHostController,
-    viewModel: SignUpSignInViewModel = ViewModelProvider(LocalActivity.current as ComponentActivity)[SignUpSignInViewModel::class.java]
+    viewModel: SignUpSignInViewModel = ViewModelProvider(LocalContext.current as ComponentActivity)[SignUpSignInViewModel::class.java]
 ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }

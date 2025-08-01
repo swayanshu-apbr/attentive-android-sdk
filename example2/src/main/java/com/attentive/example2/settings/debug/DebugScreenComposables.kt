@@ -1,11 +1,11 @@
 package com.attentive.example2.settings.debug
 
+import android.app.Activity
 import android.app.Application
 import android.content.Context
 import android.content.Intent
 import android.view.ViewGroup
 import android.widget.FrameLayout
-import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -91,12 +91,11 @@ fun DebugScreenComposables(navHostController: NavHostController) {
 
 @Composable
 fun DebugScreenContent(navHostController: NavHostController) {
-    val activity = LocalActivity.current
     val context = LocalContext.current.applicationContext as Application
 
     // Create the FrameLayout once
     val frameLayout = remember {
-        FrameLayout(activity!!.baseContext).apply {
+        FrameLayout(context).apply {
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
@@ -116,8 +115,8 @@ fun DebugScreenContent(navHostController: NavHostController) {
     AttentiveEventTracker.instance.config = config
 
     // Create the Creative instance once
-    val creative = remember(frameLayout, activity) {
-        Creative(AttentiveEventTracker.instance.config!!, frameLayout, activity)
+    val creative = remember(frameLayout, context) {
+        Creative(AttentiveEventTracker.instance.config!!, frameLayout, context as Activity)
     }
 
     Column(

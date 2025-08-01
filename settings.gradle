@@ -12,8 +12,8 @@ if (ghPropertiesFile.exists()) {
     ghProperties.load(ghPropertiesFile.newDataInputStream())
 }
 else {
-    ghProperties.setProperty('gpr.user', System.getenv("GH_USERNAME"))
-    ghProperties.setProperty('gpr.key', System.getenv("GH_TOKEN"))
+    ghProperties.setProperty('gpr.user', System.getenv("GH_USERNAME") ?: "")
+    ghProperties.setProperty('gpr.key', System.getenv("GH_TOKEN") ?: "")
 }
 
 dependencyResolutionManagement {
