@@ -24,6 +24,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
 import kotlinx.serialization.modules.subclass
+import kotlinx.serialization.builtins.ListSerializer
 import okhttp3.Call
 import okhttp3.Callback
 import okhttp3.HttpUrl
@@ -197,7 +198,7 @@ class AttentiveApi(private val httpClient: OkHttpClient) {
     private fun buildExternalVendorIdsJson(userIdentifiers: UserIdentifiers): String {
         val externalVendorIds = buildExternalVendorIds(userIdentifiers)
         return try {
-            json.encodeToString(externalVendorIds)
+            json.encodeToString(ListSerializer(ExternalVendorId.serializer()), externalVendorIds)
         } catch (e: SerializationException) {
             Timber.w(
                 "Could not serialize external vendor ids. Using empty array. Error: %s",
@@ -218,7 +219,7 @@ class AttentiveApi(private val httpClient: OkHttpClient) {
         val metadataJson: String
         try {
             val metadata = buildMetadata(userIdentifiers)
-            metadataJson = json.encodeToString(metadata)
+            metadataJson = json.encodeToString(PolymorphicSerializer(Metadata::class), metadata)
         } catch (e: SerializationException) {
             callback.onFailure(
                 String.format(
@@ -505,7 +506,7 @@ class AttentiveApi(private val httpClient: OkHttpClient) {
         var externalVendorIdsJson: String?
         try {
             val externalVendorIds = buildExternalVendorIds(userIdentifiers)
-            externalVendorIdsJson = json.encodeToString(externalVendorIds)
+            externalVendorIdsJson = json.encodeToString(ListSerializer(ExternalVendorId.serializer()), externalVendorIds)
         } catch (e: SerializationException) {
             Timber.w(
                 "Could not serialize external vendor ids. Using empty array. Error: %s",
@@ -524,7 +525,7 @@ class AttentiveApi(private val httpClient: OkHttpClient) {
             .addQueryParameter("u", userIdentifiers.visitorId)
             .addQueryParameter(
                 "m",
-                json.encodeToString(PolymorphicSerializer(Metadata::class), metadata)
+                json.encodeToString(PolymorphicSerializer(Metadata::class), eventRequest.metadata)
             )
 
         if (eventRequest.extraParameters != null) {
@@ -599,7 +600,7 @@ class AttentiveApi(private val httpClient: OkHttpClient) {
         val metadata: Metadata
         try {
             metadata = buildMetadata(userIdentifiers)
-            metadataJson = json.encodeToString(metadata)
+            metadataJson = json.encodeToString(PolymorphicSerializer(Metadata::class), metadata)
         } catch (e: SerializationException) {
             Timber.e(
                 "Could not serialize metadata. Message: '%s'",
@@ -712,7 +713,7 @@ class AttentiveApi(private val httpClient: OkHttpClient) {
         val metadata: Metadata
         try {
             metadata = buildMetadata(userIdentifiers)
-            metadataJson = json.encodeToString(metadata)
+            metadataJson = json.encodeToString(PolymorphicSerializer(Metadata::class), metadata)
         } catch (e: SerializationException) {
             Timber.e(
                 "Could not serialize metadata. Message: '%s'",
